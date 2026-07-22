@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAC - CONSOLA DE ACCESO INTERNO (PDPSAC)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+
+<!-- NAVBAR RESPONSIVE (PDPSAC/index.html) -->
+<nav class="navbar navbar-expand-lg NAVBAR shadow-sm py-2"> 
+  <div class="container-fluid px-3">
+    
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center me-auto me-lg-0" href="index.html">
+       <img src="../multimedia/LOGO.png" alt="Logo SAC" class="LOGO">
+    </a>
+
+    <!-- Botón Hamburguesa Móvil -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContenido" aria-controls="navbarContenido" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Título Central (PC) -->
+    <div class="d-none d-lg-block text-center flex-grow-1">
+      <span class="navbar-text fs-3 fw-bold text-uppercase tracking-wider TITULOPAG">
+        Consola de Gestión Interna
+      </span>
+    </div>
+
+    <!-- Enlaces Desplegables -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContenido">
+      <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
+        <span class="badge bg-success font-monospace p-2 text-center">v2.4 - SAP Service Layer</span>
+        <a href="../index.html" class="btn btn-sm btn-outline-secondary fw-bold w-100 w-lg-auto">
+            Portal Clientes <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container mt-4 mb-5">
+
+    <!-- BARRA SUPERIOR DE ESTADO EN TIEMPO REAL -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white border-start border-success border-4 d-flex flex-row align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted font-xs text-uppercase fw-bold d-block">Estado Core SAP</span>
+                    <strong class="text-success small"><i class="bi bi-circle-fill font-xs"></i> Conexión Activa</strong>
+                </div>
+                <div class="fs-3 text-success"><i class="bi bi-display"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white border-start border-info border-4 d-flex flex-row align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted font-xs text-uppercase fw-bold d-block">Pasarela ePayco</span>
+                    <strong class="text-info small"><i class="bi bi-circle-fill font-xs"></i> Gateway Sync 100%</strong>
+                </div>
+                <div class="fs-3 text-info"><i class="bi bi-credit-card"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white border-start border-warning border-4 d-flex flex-row align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted font-xs text-uppercase fw-bold d-block">Transacciones Hoy</span>
+                    <strong class="text-dark small" id="cnt-transacciones-hoy">0 Registros</strong>
+                </div>
+                <div class="fs-3 text-warning"><i class="bi bi-bar-chart-line"></i></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white border-start border-primary border-4 d-flex flex-row align-items-center justify-content-between">
+                <div>
+                    <span class="text-muted font-xs text-uppercase fw-bold d-block">Seguridad & Rol</span>
+                    <strong class="text-primary small">SSO Autenticado</strong>
+                </div>
+                <div class="fs-3 text-primary"><i class="bi bi-shield-check"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BIENVENIDA PRINCIPAL -->
+    <div class="card p-4 shadow-sm border-0 bg-white mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h3 class="fw-bold text-dark m-0">Bienvenido al Centro Operativo PDPSAC</h3>
+                <p class="text-muted small m-0 mt-1">
+                    Seleccione su área de trabajo para ingresar a los módulos de auditoría, conciliación o soporte de la empresa.
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <span class="text-muted font-xs d-block">Sincronización de reglas en COP activa</span>
+                <span class="badge bg-light text-dark border font-monospace mt-1">Ambiente: Producción</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SELECCIÓN DE ROLES / MÓDULOS DEL SISTEMA -->
+    <h5 class="fw-bold text-dark mb-3 text-uppercase small">Módulos de Trabajo Disponibles</h5>
+    
+    <div class="row g-4 mb-5">
+        <!-- 1. MÓDULO FINANCIERO -->
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm border-0 bg-white h-100 border-top border-primary border-4 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase">Tesorería & Caja</span>
+                        <div class="fs-2 text-primary"><i class="bi bi-graph-up-arrow"></i></div>
+                    </div>
+                    <h5 class="fw-bold text-dark text-uppercase">Gestión Financiera</h5>
+                    <p class="text-muted small">
+                        Conciliación bancaria, liquidación de dinero cobrado por ePayco, aplicación de notas crédito y exportación de reportes CSV para SAP.
+                    </p>
+                    <ul class="list-unstyled font-xs text-secondary border-top pt-2 mt-3">
+                        <li><i class="bi bi-check-lg text-primary me-1"></i> Control de cartera vencida y pronto pago</li>
+                        <li><i class="bi bi-check-lg text-primary me-1"></i> Deducción automática de comisiones</li>
+                        <li><i class="bi bi-check-lg text-primary me-1"></i> Procesamiento modal de reembolsos</li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <a href="financiero.html" class="btn BOTON1 w-100 py-2 fw-bold text-uppercase">Ingresar a Finanzas</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. MÓDULO SOPORTE -->
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm border-0 bg-white h-100 border-top border-success border-4 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-success-subtle text-success fw-bold text-uppercase">Atención al Cliente</span>
+                        <div class="fs-2 text-success"><i class="bi bi-headset"></i></div>
+                    </div>
+                    <h5 class="fw-bold text-dark text-uppercase">Soporte Técnico</h5>
+                    <p class="text-muted small">
+                        Rastreo en tiempo real de transacciones rechazadas o fallidas. Generador de mensajes explicativos para el cliente y reintento de webhooks.
+                    </p>
+                    <ul class="list-unstyled font-xs text-secondary border-top pt-2 mt-3">
+                        <li><i class="bi bi-check-lg text-success me-1"></i> Buscador exprés de facturas por ID</li>
+                        <li><i class="bi bi-check-lg text-success me-1"></i> Diagnóstico de motivos de rechazo</li>
+                        <li><i class="bi bi-check-lg text-success me-1"></i> Plantilla de respuestas para soporte</li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <a href="soporte.html" class="btn BOTON1 w-100 py-2 fw-bold text-uppercase">Ingresar a Soporte</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MÓDULO ADMIN TI -->
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm border-0 bg-white h-100 border-top border-warning border-4 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-warning-subtle text-dark fw-bold text-uppercase">DevOps & Infraestructura</span>
+                        <div class="fs-2 text-warning"><i class="bi bi-gear-wide-connected"></i></div>
+                    </div>
+                    <h5 class="fw-bold text-dark text-uppercase">Administración TI</h5>
+                    <p class="text-muted small">
+                        Configuración de llaves ePayco, visor de logs del servidor en tiempo real, test de latencia en microservicios e interruptor Sandbox/Prod.
+                    </p>
+                    <ul class="list-unstyled font-xs text-secondary border-top pt-2 mt-3">
+                        <li><i class="bi bi-check-lg text-warning me-1"></i> Auditoría de logs (CRITICAL/ERROR)</li>
+                        <li><i class="bi bi-check-lg text-warning me-1"></i> Conmutación de ambiente Test/Prod</li>
+                        <li><i class="bi bi-check-lg text-warning me-1"></i> Health Check con latencia en ms</li>
+                    </ul>
+                </div>
+                <div class="mt-3">
+                    <a href="admin.html" class="btn BOTON1 w-100 py-2 fw-bold text-uppercase">Ingresar a TI Console</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN INFERIOR -->
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card p-4 shadow-sm border-0 bg-white">
+                <h6 class="fw-bold text-dark text-uppercase small mb-3">
+                    <i class="bi bi-pin-angle-fill me-1"></i> Comunicados del Sistema y Mantenimiento
+                </h6>
+                <div class="alert alert-info border-0 p-3 mb-2 small">
+                    <strong>Integración Webhook Activa:</strong> Todos los pagos registrados vía ePayco disparan el flujo en n8n para la creación instantánea de pagos recibidos en SAP Service Layer.
+                </div>
+                <div class="alert alert-light border p-3 m-0 small text-muted">
+                    <strong>Normativa de Privacidad:</strong> Recuerde que no está permitido almacenar o solicitar códigos CVV ni números completos de tarjetas de crédito. Cumpla con las políticas PCI-DSS.
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm border-0 bg-white">
+                <h6 class="fw-bold text-dark text-uppercase small mb-3">
+                    <i class="bi bi-lightning-charge-fill me-1"></i> Accesos Rápidos
+                </h6>
+                <div class="d-grid gap-2">
+                    <a href="../vistas/facturas.html" class="btn btn-sm btn-outline-dark text-start shadow-xs">
+                        <i class="bi bi-credit-card me-2"></i> Ver Vista Pública de Facturas
+                    </a>
+                    <a href="../vistas/pago-abierto.html" class="btn btn-sm btn-outline-dark text-start shadow-xs">
+                        <i class="bi bi-cash-stack me-2"></i> Ver Vista Pública de Anticipos
+                    </a>
+                    <a href="../vistas/analitica.html" class="btn btn-sm btn-outline-dark text-start shadow-xs">
+                        <i class="bi bi-pie-chart me-2"></i> Ver Gráficos de Analítica
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../vistas/data.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if(typeof FACTURAS_DB !== 'undefined') {
+            document.getElementById("cnt-transacciones-hoy").innerText = `${FACTURAS_DB.length} Registros Cargados`;
+        }
+    });
+</script>
+</body>
+</html>

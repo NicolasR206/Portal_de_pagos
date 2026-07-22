@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL DE PAGOS - PAGO ABIERTO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+    
+<!-- NAVBAR RESPONSIVE (Carpeta vistas/) -->
+<nav class="navbar navbar-expand-lg NAVBAR shadow-sm py-2"> 
+  <div class="container-fluid px-3">
+    
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center me-auto me-lg-0" href="../index.html">
+       <img src="../multimedia/LOGO.png" alt="Logo SAC" class="LOGO">
+    </a>
+
+    <!-- Botón Hamburguesa Móvil -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContenido" aria-controls="navbarContenido" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Título Central (PC) -->
+    <div class="d-none d-lg-block text-center flex-grow-1">
+      <span class="navbar-text fs-3 fw-bold text-uppercase tracking-wider TITULOPAG">
+        Portal de pagos
+      </span>
+    </div>
+
+    <!-- Enlaces Desplegables -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContenido">
+      <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
+        <a href="facturas.html" class="btn BOTON2 w-100 w-lg-auto"><span>Facturas</span></a>
+        <a href="pago-abierto.html" class="btn BOTON1 w-100 w-lg-auto"><span>Pago Abierto</span></a>
+        <a href="historial.html" class="btn BOTON2 w-100 w-lg-auto"><span>Historial</span></a>
+        <a href="analitica.html" class="btn BOTON2 w-100 w-lg-auto"><span>Analítica</span></a>
+        
+        <!-- Enlace a Consola Interna -->
+        <a href="../PDPSAC/index.html" class="btn btn-sm btn-outline-secondary ms-0 ms-lg-2 mt-2 mt-lg-0 align-self-start align-self-lg-center" title="Acceso a Gestión Interna">
+          <i class="bi bi-shield-lock-fill me-1 me-lg-0"></i>
+          <span class="d-lg-none">Acceso Empleados</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center g-4">
+        
+        <!-- COLUMNA PRINCIPAL: FORMULARIO DE ANTICIPO -->
+        <div class="col-md-7">
+            <div class="card p-4 shadow-sm border-0 bg-white">
+                <div class="border-bottom pb-3 mb-4">
+                    <h3 class="fw-bold text-dark m-0">Registro de Anticipo</h3>
+                    <small class="text-muted">Abonos libres con generación automática de Recibo de Caja en SAP Service Layer</small>
+                </div>
+
+                <form id="form-pago-abierto" onsubmit="procesarAnticipo(event)">
+                    
+                    <!-- MONTO A ABONAR -->
+                    <div class="mb-3">
+                        <label class="form-label text-secondary fw-semibold small text-uppercase">Monto a abonar (COP)</label>
+                        <div class="input-group input-group-lg mb-2">
+                            <span class="input-group-text bg-light border-end-0 fw-bold">$</span>
+                            <input type="number" id="input-monto" class="form-control border-start-0 fw-bold fs-4" placeholder="0.00" min="100000" step="10000" required oninput="calcularResumenAbono()">
+                        </div>
+                        
+                        <!-- BOTONES DE SELECCIÓN RÁPIDA DE MONTO -->
+                        <span class="small text-muted d-block mb-1 fw-semibold">Sugerencias de monto rápido:</span>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-xs btn-outline-dark font-monospace py-1 px-2" onclick="setMontoRapido(100000)">$100.000</button>
+                            <button type="button" class="btn btn-xs btn-outline-dark font-monospace py-1 px-2" onclick="setMontoRapido(500000)">$500.000</button>
+                            <button type="button" class="btn btn-xs btn-outline-dark font-monospace py-1 px-2" onclick="setMontoRapido(1000000)">$1.000.000</button>
+                            <button type="button" class="btn btn-xs btn-outline-dark font-monospace py-1 px-2" onclick="setMontoRapido(2000000)">$2.000.000</button>
+                        </div>
+                    </div>
+
+                    <!-- MOTIVO Y COMENTARIO -->
+                    <div class="mb-4 mt-4">
+                        <label class="form-label text-secondary fw-semibold small text-uppercase">Comentario / Concepto del Pago</label>
+                        <textarea id="input-comentario" class="form-control" rows="3" placeholder="Indique la orden de compra, proyecto o motivo de este anticipo..." required></textarea>
+                    </div>
+
+                    <!-- BOTÓN PRINCIPAL DE CHECKOUT -->
+                    <button type="submit" class="btn BOTON1 w-100 py-3 font-uppercase fw-bold fs-6">
+                        <i class="bi bi-shield-lock-fill me-1"></i> Pagar Abierto con ePayco
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <a href="../index.html" class="text-decoration-none small fw-semibold" style="color: #1C5163;">
+                        <i class="bi bi-arrow-left me-1"></i> Volver al Dashboard Principal
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA SECUNDARIA: RESUMEN DE PAGO & INFORMACIÓN -->
+        <div class="col-md-5">
+            <!-- TARJETA DESGLOSE EN TIEMPO REAL -->
+            <div class="card p-4 shadow-sm border-0 bg-white mb-4 border-start border-primary border-4">
+                <h6 class="fw-bold text-dark text-uppercase small mb-3">Resumen de la Transacción</h6>
+                
+                <ul class="list-group list-group-flush mb-3 small">
+                    <li class="list-group-item d-flex justify-content-between bg-transparent px-0">
+                        <span class="text-muted">Abono Bruto:</span>
+                        <strong id="resumen-bruto">$0.00</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between bg-transparent px-0">
+                        <span class="text-muted">Impuestos / IVA Aplicado:</span>
+                        <strong class="text-dark">$0.00</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between bg-transparent px-0 border-top pt-2 fs-6">
+                        <span class="fw-bold text-dark">Total a Procesar:</span>
+                        <strong id="resumen-total" class="text-success fs-5">$0.00</strong>
+                    </li>
+                </ul>
+
+                <div class="p-2 bg-light rounded font-xs text-muted">
+                    <i class="bi bi-shield-check text-success me-1"></i> Transacción asegurada con cifrado SSL de 256 bits.
+                </div>
+            </div>
+
+            <!-- TARJETA INFORMATIVA CARTERA -->
+            <div class="card p-4 shadow-sm border-0 bg-white">
+                <h6 class="fw-bold text-dark text-uppercase small mb-2">
+                    <i class="bi bi-info-circle-fill text-warning me-1"></i> Información Importante
+                </h6>
+                <p class="small text-muted mb-0">
+                    Al confirmar la transacción, la solicitud emitirá una notificación automatizada al equipo de Cartera mediante el Webhook de n8n para asociar el saldo a su estado de cuenta en SAP HANA.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="data.js"></script>
+<script>
+    function setMontoRapido(monto) {
+        document.getElementById("input-monto").value = monto;
+        calcularResumenAbono();
+    }
+
+    function calcularResumenAbono() {
+        const val = parseFloat(document.getElementById("input-monto").value) || 0;
+        document.getElementById("resumen-bruto").innerText = formatearCOP(val);
+        document.getElementById("resumen-total").innerText = formatearCOP(val);
+    }
+
+    function procesarAnticipo(e) {
+        e.preventDefault();
+        const monto = parseFloat(document.getElementById("input-monto").value);
+        const comentario = document.getElementById("input-comentario").value;
+
+        if (monto < 100000) {
+            alert("El monto mínimo permitido para un anticipo es de $100.000 COP.");
+            return;
+        }
+
+        alert(`Iniciando Checkout ePayco:\n- Monto: ${formatearCOP(monto)}\n- Concepto: ${comentario}\n\nConectando con la pasarela...`);
+    }
+</script>
+</body>
+</html>

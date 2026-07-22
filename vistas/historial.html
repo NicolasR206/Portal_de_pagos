@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL DE PAGOS - HISTORIAL</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body> 
+    
+<!-- NAVBAR RESPONSIVE (Carpeta vistas/) -->
+<nav class="navbar navbar-expand-lg NAVBAR shadow-sm py-2"> 
+  <div class="container-fluid px-3">
+    
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center me-auto me-lg-0" href="../index.html">
+       <img src="../multimedia/LOGO.png" alt="Logo SAC" class="LOGO">
+    </a>
+
+    <!-- Botón Hamburguesa Móvil -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContenido" aria-controls="navbarContenido" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Título Central (PC) -->
+    <div class="d-none d-lg-block text-center flex-grow-1">
+      <span class="navbar-text fs-3 fw-bold text-uppercase tracking-wider TITULOPAG">
+        Portal de pagos
+      </span>
+    </div>
+
+    <!-- Enlaces Desplegables -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContenido">
+      <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
+        <a href="facturas.html" class="btn BOTON2 w-100 w-lg-auto"><span>Facturas</span></a>
+        <a href="pago-abierto.html" class="btn BOTON2 w-100 w-lg-auto"><span>Pago Abierto</span></a>
+        <a href="historial.html" class="btn BOTON1 w-100 w-lg-auto"><span>Historial</span></a>
+        <a href="analitica.html" class="btn BOTON2 w-100 w-lg-auto"><span>Analítica</span></a>
+        
+        <!-- Enlace a Consola Interna -->
+        <a href="../PDPSAC/index.html" class="btn btn-sm btn-outline-secondary ms-0 ms-lg-2 mt-2 mt-lg-0 align-self-start align-self-lg-center" title="Acceso a Gestión Interna">
+          <i class="bi bi-shield-lock-fill me-1 me-lg-0"></i>
+          <span class="d-lg-none">Acceso Empleados</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 text-center bg-white border-bottom border-success border-4">
+                <span class="text-muted small text-uppercase fw-bold">Facturas Pagadas</span>
+                <h4 id="audit-cant-pagadas" class="fw-bold text-success mt-1">0</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 text-center bg-white border-bottom border-success border-4">
+                <span class="text-muted small text-uppercase fw-bold">Monto Total Pagado</span>
+                <h4 id="audit-monto-pagado" class="fw-bold text-success mt-1">$0.00</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 text-center bg-white border-bottom border-primary border-4">
+                <span class="text-muted small text-uppercase fw-bold">Ahorro Pronto Pago</span>
+                <h4 id="audit-ahorro" class="fw-bold text-primary mt-1">$0.00</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 text-center bg-white border-bottom border-danger border-4">
+                <span class="text-muted small text-uppercase fw-bold font-xs">Recargo por Morosidad</span>
+                <h4 id="audit-mora" class="fw-bold text-danger mt-1">$0.00</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4 shadow-sm border-0 bg-white">
+        <h3 class="fw-bold text-dark mb-4">Historial de Transacciones y Auditoría</h3>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light text-secondary small text-uppercase">
+                    <tr>
+                        <th>Fecha Pago</th>
+                        <th>Ref. ePayco</th>
+                        <th>Nro. Factura</th>
+                        <th>Tipo</th>
+                        <th>Monto Base</th>
+                        <th>Mora / Desc</th>
+                        <th>Monto Total (COP)</th>
+                        <th>Sincronización SAP</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-historial-body" class="text-dark">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-4">
+            <a href="../index.html" class="text-decoration-none fw-semibold" style="color: #1C5163;">
+                <i class="bi bi-arrow-left me-1"></i> Regresar al Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="data.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const stats = obtenerEstadisticas();
+
+        // Inyectar Estadísticas de Auditoría
+        document.getElementById("audit-cant-pagadas").innerText = stats.pagadas.cant;
+        document.getElementById("audit-monto-pagado").innerText = formatearCOP(stats.pagadas.suma);
+        document.getElementById("audit-ahorro").innerText = formatearCOP(stats.ahorroProntoPago);
+        document.getElementById("audit-mora").innerText = formatearCOP(stats.totalMoraPagada);
+
+        // Generar tabla de historial dinámicamente con las facturas "pagadas"
+        const tbody = document.getElementById("tabla-historial-body");
+        tbody.innerHTML = "";
+
+        const pagadas = FACTURAS_DB.filter(f => f.estado === "pagada");
+
+        if(pagadas.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-muted">No se registran pagos en el historial.</td></tr>`;
+            return;
+        }
+
+        pagadas.forEach(f => {
+            const total = f.base + f.mora - f.descuento;
+            let detMoraDesc = `<span class="text-muted small">-</span>`;
+            if (f.mora > 0) detMoraDesc = `<span class="text-danger small">+${formatearCOP(f.mora)} (Mora)</span>`;
+            if (f.descuento > 0) detMoraDesc = `<span class="text-success small">-${formatearCOP(f.descuento)} (Desc)</span>`;
+
+            const filaHTML = `
+                <tr>
+                    <td class="small">${f.fechaPago}</td>
+                    <td class="font-monospace small">${f.refEpayco}</td>
+                    <td class="fw-bold">#${f.id}</td>
+                    <td><span class="badge bg-light text-dark border">${f.tipo}</span></td>
+                    <td>${formatearCOP(f.base)}</td>
+                    <td>${detMoraDesc}</td>
+                    <td class="fw-bold text-success">${formatearCOP(total)}</td>
+                    <td>
+                        <div class="small text-muted">
+                            <span class="text-success"><i class="bi bi-circle-fill font-xs me-1"></i>Sincronizado</span><br>
+                            <span style="font-size: 0.75rem;">SAP Service Layer Activo</span>
+                        </div>
+                    </td>
+                </tr>
+            `;
+            tbody.insertAdjacentHTML('beforeend', filaHTML);
+        });
+    });
+</script>
+</body>
+</html>

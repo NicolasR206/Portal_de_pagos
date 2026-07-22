@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL DE PAGOS - ANALÍTICA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../style.css">
+    <!-- Cargamos Chart.js desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body> 
+    
+<!-- NAVBAR RESPONSIVE (Carpeta vistas/) -->
+<nav class="navbar navbar-expand-lg NAVBAR shadow-sm py-2"> 
+  <div class="container-fluid px-3">
+    
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center me-auto me-lg-0" href="../index.html">
+       <img src="../multimedia/LOGO.png" alt="Logo SAC" class="LOGO">
+    </a>
+
+    <!-- Botón Hamburguesa Móvil -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContenido" aria-controls="navbarContenido" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Título Central (PC) -->
+    <div class="d-none d-lg-block text-center flex-grow-1">
+      <span class="navbar-text fs-3 fw-bold text-uppercase tracking-wider TITULOPAG">
+        Portal de pagos
+      </span>
+    </div>
+
+    <!-- Enlaces Desplegables -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContenido">
+      <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0">
+        <a href="facturas.html" class="btn BOTON2 w-100 w-lg-auto"><span>Facturas</span></a>
+        <a href="pago-abierto.html" class="btn BOTON2 w-100 w-lg-auto"><span>Pago Abierto</span></a>
+        <a href="historial.html" class="btn BOTON2 w-100 w-lg-auto"><span>Historial</span></a>
+        <a href="analitica.html" class="btn BOTON1 w-100 w-lg-auto"><span>Analítica</span></a>
+        
+        <!-- Enlace a Consola Interna -->
+        <a href="../PDPSAC/index.html" class="btn btn-sm btn-outline-secondary ms-0 ms-lg-2 mt-2 mt-lg-0 align-self-start align-self-lg-center" title="Acceso a Gestión Interna">
+          <i class="bi bi-shield-lock-fill me-1 me-lg-0"></i>
+          <span class="d-lg-none">Acceso Empleados</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container mt-4 mb-5">
+    <!-- Encabezado de la página -->
+    <div class="mb-4">
+        <h3 class="fw-bold text-dark m-0">Analíticas</h3>
+        <p class="text-muted m-0">Análisis detallado de tu actividad de facturación y pagos</p>
+    </div>
+
+    <!-- TARJETAS KPI SUPERIORES -->
+    <div class="row g-3 mb-4">
+        <!-- 1. Tasa de Pago -->
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted fw-semibold small text-uppercase">Tasa de Pago</span>
+                    <i class="bi bi-crosshair text-primary fs-5"></i>
+                </div>
+                <h3 id="kpi-tasa-pago" class="fw-bold text-dark my-1">0%</h3>
+                <small id="kpi-tasa-detalle" class="text-muted">0 de 0 facturas</small>
+            </div>
+        </div>
+        <!-- 2. Factura Promedio -->
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted fw-semibold small text-uppercase">Factura Promedio</span>
+                    <i class="bi bi-currency-dollar text-success fs-5"></i>
+                </div>
+                <h3 id="kpi-promedio-monto" class="fw-bold text-dark my-1">$0.00</h3>
+                <small class="text-muted">Monto promedio</small>
+            </div>
+        </div>
+        <!-- 3. Ahorro Total -->
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted fw-semibold small text-uppercase">Ahorro Total</span>
+                    <i class="bi bi-percent text-success fs-5"></i>
+                </div>
+                <h3 id="kpi-ahorro-total" class="fw-bold text-success my-1">$0.00</h3>
+                <small id="kpi-ahorro-detalle" class="text-muted">0% pagos con descuento</small>
+            </div>
+        </div>
+        <!-- 4. Mora Promedio -->
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm border-0 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted fw-semibold small text-uppercase">Mora Promedio</span>
+                    <i class="bi bi-calendar3 text-danger fs-5"></i>
+                </div>
+                <h3 id="kpi-mora-promedio" class="fw-bold text-dark my-1">0 días</h3>
+                <small id="kpi-mora-detalle" class="text-muted">0 facturas vencidas</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN INTERMEDIA: Gráficos de Distribución y Tipo de Crédito -->
+    <div class="row g-4 mb-4">
+        <!-- Gráfico: Distribución por Estado -->
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm border-0 bg-white h-100">
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark m-0">
+                        <i class="bi bi-pie-chart-fill me-1 text-primary"></i> Distribución por Estado
+                    </h6>
+                    <small class="text-muted">Cantidad de facturas por estado actual</small>
+                </div>
+                <div class="chart-container d-flex justify-content-center align-items-center" style="position: relative; height:280px;">
+                    <canvas id="chartEstado"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfico: Análisis por Tipo de Crédito -->
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm border-0 bg-white h-100">
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark m-0">
+                        <i class="bi bi-bar-chart-fill me-1 text-success"></i> Análisis por Tipo de Crédito
+                    </h6>
+                    <small class="text-muted">Cantidad y monto por tipo de crédito</small>
+                </div>
+                <div class="chart-container" style="position: relative; height:280px;">
+                    <canvas id="chartCredito"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN INFERIOR: Tendencia Mensual -->
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="card p-4 shadow-sm border-0 bg-white">
+                <div class="mb-3">
+                    <h6 class="fw-bold text-dark m-0">
+                        <i class="bi bi-graph-up-arrow me-1 text-warning"></i> Tendencia Mensual
+                    </h6>
+                    <small class="text-muted">Facturas emitidas vs pagadas en los últimos 6 meses</small>
+                </div>
+                <div class="chart-container" style="position: relative; height:320px; width: 100%;">
+                    <canvas id="chartTendencia"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link de regreso -->
+    <div class="mt-4 text-start">
+        <a href="../index.html" class="text-decoration-none fw-semibold" style="color: #1C5163;">
+            <i class="bi bi-arrow-left me-1"></i> Regresar al Dashboard
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="data.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const stats = obtenerEstadisticas();
+        const totalFacturas = FACTURAS_DB.length;
+
+        // KPI Calculations
+        const tasaPago = totalFacturas > 0 ? ((stats.pagadas.cant / totalFacturas) * 100).toFixed(1) : 0;
+        document.getElementById("kpi-tasa-pago").innerText = `${tasaPago}%`;
+        document.getElementById("kpi-tasa-detalle").innerText = `${stats.pagadas.cant} de ${totalFacturas} facturas`;
+
+        let sumaBases = 0;
+        FACTURAS_DB.forEach(f => sumaBases += f.base);
+        const promedioMonto = totalFacturas > 0 ? (sumaBases / totalFacturas) : 0;
+        document.getElementById("kpi-promedio-monto").innerText = formatearCOP(promedioMonto);
+
+        const totalPagadasConDesc = FACTURAS_DB.filter(f => f.estado === "pagada" && f.descuento > 0).length;
+        const porcDescuento = stats.pagadas.cant > 0 ? Math.round((totalPagadasConDesc / stats.pagadas.cant) * 100) : 0;
+        document.getElementById("kpi-ahorro-total").innerText = formatearCOP(stats.ahorroProntoPago);
+        document.getElementById("kpi-ahorro-detalle").innerText = `${porcDescuento}% pagos con descuento`;
+
+        const diasMoraPromedio = stats.vencidas.cant > 0 ? 10 : 0; 
+        document.getElementById("kpi-mora-promedio").innerText = `${diasMoraPromedio} días`;
+        document.getElementById("kpi-mora-detalle").innerText = `${stats.vencidas.cant} facturas vencidas`;
+
+        // Chart 1: Dona Estado
+        const ctxEstado = document.getElementById('chartEstado').getContext('2d');
+        new Chart(ctxEstado, {
+            type: 'doughnut',
+            data: {
+                labels: ['Pendientes (Al día)', 'Pagadas', 'Vencidas'],
+                datasets: [{
+                    data: [stats.pendientes.cant, stats.pagadas.cant, stats.vencidas.cant],
+                    backgroundColor: ['#D27212', '#198754', '#DC3545'],
+                    borderWidth: 2,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 12, font: { size: 12 } } }
+                }
+            }
+        });
+
+        // Chart 2: Barras Tipo Crédito
+        const ctxCredito = document.getElementById('chartCredito').getContext('2d');
+        new Chart(ctxCredito, {
+            type: 'bar',
+            data: {
+                labels: ['Contado', 'Crédito 30 días', 'Crédito 60 días', 'Crédito 90 días'],
+                datasets: [
+                    {
+                        label: 'Cantidad',
+                        data: [1, 5, 2, 2],
+                        backgroundColor: '#7D74C4',
+                        yAxisID: 'y',
+                        barThickness: 15,
+                    },
+                    {
+                        label: 'Monto (M)',
+                        data: [0.5, 11, 7.5, 14],
+                        backgroundColor: '#61BC94',
+                        yAxisID: 'y1',
+                        barThickness: 15,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Cantidad' },
+                        grid: { drawOnChartArea: false }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Monto (M)' },
+                        grid: { drawOnChartArea: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Chart 3: Tendencia Mensual
+        const ctxTendencia = document.getElementById('chartTendencia').getContext('2d');
+        new Chart(ctxTendencia, {
+            type: 'line',
+            data: {
+                labels: ['Feb de 26', 'Mar de 26', 'Abr de 26', 'May de 26', 'Jun de 26', 'Jul de 26'],
+                datasets: [
+                    {
+                        label: 'Emitidas',
+                        data: [0, 1, 1, 3, 0, 5],
+                        borderColor: '#7D74C4',
+                        backgroundColor: '#7D74C4',
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Pagadas',
+                        data: [0, 1, 0, 1, 0, 0],
+                        borderColor: '#61BC94',
+                        backgroundColor: '#61BC94',
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Monto Emitido (M)',
+                        data: [0, 4.5, 9, 11.5, 0, 8.5],
+                        borderColor: '#F1B44C',
+                        backgroundColor: '#F1B44C',
+                        borderDash: [5, 5],
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'linear',
+                        position: 'left',
+                        title: { display: true, text: 'Cantidad de Facturas' },
+                        min: 0,
+                        max: 8
+                    },
+                    y1: {
+                        type: 'linear',
+                        position: 'right',
+                        title: { display: true, text: 'Monto en Millones' },
+                        min: 0,
+                        max: 12,
+                        grid: { drawOnChartArea: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>

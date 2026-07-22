@@ -1,0 +1,82 @@
+body {
+    background-color: #AABEC4;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.NAVBAR {
+    background-color: #003B4F;
+    border-bottom: 2px solid #D27212;
+    padding: 0.6rem 0;
+}
+
+.LOGO {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.TITULOPAG {
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+.TITULOPAG:hover {
+    color: #D27212; 
+}
+
+.NAVBAR .btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;            
+    text-decoration: none !important; 
+    font-weight: 500;
+}
+
+.NAVBAR .btn svg {
+    fill: currentColor !important;
+    color: inherit !important;
+    flex-shrink: 0;
+}
+
+/* Clases auxiliares del Dashboard */
+.btn-white {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    color: #333;
+    transition: background-color 0.2s;
+}
+.btn-white:hover {
+    background-color: #f8f9fa;
+}
+.shadow-xs {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.BOTON2 {
+    color: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    background: transparent !important;
+    transition: all 0.3s ease;
+}
+
+.BOTON2:hover {
+    background-color: #D27212 !important;
+    border-color: #3f6797 !important;
+    color: #ffffff !important;
+}
+
+.BOTON1 {
+    background-color: #1C5163 !important;
+    border-color: #1C5163 !important;
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+}
+
+.BOTON1:hover {
+    background-color: #D27212 !important;
+    border-color: #2a4970 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
